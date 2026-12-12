@@ -135,7 +135,24 @@ export default function PrivacyPolicyPage() {
         subject to legal and regulatory limits.
       </p>
 
-      <h2>12. Contact</h2>
+      <h2>12. Website visits and live chat</h2>
+      <p>
+        When you visit www.ar-bookkeeping.com we note which pages you look at, where you came from (for example a
+        search engine), your approximate town or country and the type of device, so that our team knows someone is on
+        the site and can offer help. We do not use cookies for this. Your network address and browser are turned into a
+        one-way code that changes every day, so we cannot follow you from one day to the next. We keep these visit
+        records for up to 90 days.
+      </p>
+      <p>
+        If you use the chat, we keep your messages and any name, phone number or email you give us so we can answer you
+        and follow up. Your browser keeps a chat reference for this tab only, so the conversation continues as you move
+        between pages; it is removed when you close the tab. Chat records are kept for up to 12 months unless you become a
+        client. Our lawful basis is our legitimate interest in answering enquiries and, where you ask about our services,
+        taking steps before entering into a contract with you. If your browser sends a &ldquo;Do Not Track&rdquo; or
+        &ldquo;Global Privacy Control&rdquo; signal, we do not record your visit.
+      </p>
+
+      <h2>13. Contact</h2>
       <p>
         Questions about this Privacy Policy can be sent to
         info@ar-bookkeeping.com.

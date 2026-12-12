@@ -432,3 +432,34 @@ a {
 .otherServices { max-width: 1100px; margin: 48px auto 0; }
 .otherServices > h3 { color: var(--blue); font-size: 1.6rem; font-weight: 400; margin: 0 0 18px; }
 .serviceCard.wide { max-width: 100%; min-height: auto; }
+
+/* Live chat (app/components/VisitorChat.tsx) */
+.visitorChat { position: fixed; right: 20px; bottom: 20px; z-index: 1000; font-family: Arial, Helvetica, sans-serif; }
+.chatBubble { background: var(--red); color: var(--white); border: 0; border-radius: 999px; padding: 14px 20px; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: 0 6px 18px rgba(16, 20, 38, 0.25); position: relative; }
+.chatUnread { position: absolute; top: -6px; right: -6px; background: var(--blue); color: var(--white); border-radius: 999px; min-width: 22px; height: 22px; font-size: 0.75rem; display: grid; place-items: center; }
+.chatPrompt { position: absolute; right: 0; bottom: 64px; width: 280px; background: var(--white); color: var(--text); border-radius: 14px; padding: 16px 16px 14px; box-shadow: 0 10px 30px rgba(16, 20, 38, 0.2); }
+.chatPrompt p { margin: 0 0 12px; line-height: 1.4; }
+.chatPromptClose { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 1.2rem; color: var(--muted); cursor: pointer; }
+.chatPromptGo { background: var(--blue); color: var(--white); border: 0; border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+.chatPanel { width: min(360px, calc(100vw - 40px)); height: min(540px, calc(100vh - 40px)); background: var(--white); color: var(--text); border-radius: 16px; box-shadow: 0 12px 36px rgba(16, 20, 38, 0.28); display: flex; flex-direction: column; overflow: hidden; }
+.chatHeader { background: var(--blue); color: var(--white); padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+.chatHeader span { display: grid; gap: 2px; }
+.chatHeader small { opacity: 0.8; }
+.chatHeader button { border: 0; background: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+.chatMessages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--light); }
+.chatMsg { margin: 0; max-width: 85%; padding: 9px 12px; border-radius: 12px; line-height: 1.4; white-space: pre-wrap; font-size: 0.95rem; }
+.chatMsg.you { align-self: flex-end; background: var(--blue); color: var(--white); }
+.chatMsg.team { align-self: flex-start; background: var(--white); border: 1px solid #e3e4ea; }
+.chatMsg.bot { align-self: flex-start; background: #fff7e6; border: 1px solid #f3e2bd; font-size: 0.9rem; }
+.chatContact { display: grid; gap: 6px; padding: 10px 14px; border-top: 1px solid #e3e4ea; }
+.chatContact input { padding: 8px 10px; border: 1px solid #cfd2dc; border-radius: 8px; font-size: 0.9rem; }
+.chatContact button { background: var(--blue); color: var(--white); border: 0; border-radius: 8px; padding: 9px; font-weight: 700; cursor: pointer; }
+.chatContact button:disabled { opacity: 0.5; cursor: default; }
+.chatInput { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid #e3e4ea; }
+.chatInput textarea { flex: 1; resize: none; padding: 8px 10px; border: 1px solid #cfd2dc; border-radius: 8px; font: inherit; font-size: 0.95rem; }
+.chatInput button { background: var(--red); color: var(--white); border: 0; border-radius: 8px; padding: 0 16px; font-weight: 700; cursor: pointer; }
+.chatInput button:disabled { opacity: 0.5; cursor: default; }
+.chatError { margin: 0 14px 6px; color: #8f1d1d; font-size: 0.85rem; }
+.chatNote { margin: 0; padding: 0 14px 10px; color: var(--muted); font-size: 0.75rem; }
+.chatNote a { color: var(--muted); }
+@media print { .visitorChat { display: none; } }

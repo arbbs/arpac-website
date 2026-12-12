@@ -2,6 +2,7 @@
 import "./globals.css";
 import { JsonLd, businessJsonLd } from "../lib/jsonld";
 import { OG_BASE, SITE_URL } from "../lib/site";
+import VisitorChat from "./components/VisitorChat";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -24,6 +25,7 @@ export default function RootLayout({
       <body>
         <JsonLd data={businessJsonLd} />
         {children}
+        <VisitorChat />
       </body>
     </html>
   );
