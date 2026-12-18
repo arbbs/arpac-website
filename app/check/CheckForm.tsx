@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from "../../lib/site";
+import { landingSource } from "../../lib/landing-source";
 
 const TYPES = ["Sole trader or freelancer", "Landlord", "Employed with side income", "Limited company", "Not sure yet"];
 const NEEDS = [
@@ -34,8 +35,8 @@ export function CheckForm() {
       return;
     }
     setState({ kind: "sending" });
-    const params = new URLSearchParams(window.location.search);
-    const source = params.get("from") || params.get("utm_source") || (document.referrer ? new URL(document.referrer).hostname : "direct");
+    // Where the visit started (e.g. "TikTok" from the bio link), not just this page.
+    const source = landingSource().label;
     try {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/submit_website_enquiry`, {
         method: "POST",
