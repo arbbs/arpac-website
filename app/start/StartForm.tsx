@@ -56,17 +56,14 @@ export function StartForm() {
       <div className="formDone" role="status">
         <h2>Thank you</h2>
         <p>We have your details and will call you within one working day. There is no charge for this first conversation.</p>
-        <p>
-          In the meantime, our <Link href="/guides">guides</Link> explain the main rules in plain English.
-        </p>
       </div>
     );
   }
 
   const sending = state.kind === "sending";
   return (
-    <form className="checkForm" onSubmit={submit}>
-      <fieldset>
+    <form className="checkForm startForm" onSubmit={submit}>
+      <div>
         <label className="field">
           <span>Name</span>
           <input name="name" required minLength={2} maxLength={120} autoComplete="name" />
@@ -76,18 +73,18 @@ export function StartForm() {
           <input name="email" type="email" required maxLength={200} autoComplete="email" inputMode="email" />
         </label>
         <label className="field">
-          <span>Mobile number</span>
+          <span>Telephone number</span>
           <input name="phone" type="tel" required minLength={7} maxLength={25} pattern="[0-9+() \-]{7,25}" autoComplete="tel" inputMode="tel" />
         </label>
         <label className="hp" aria-hidden="true">
           Website <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
-      </fieldset>
+      </div>
 
       <label className="consent">
         <input type="checkbox" name="consent" value="yes" required />
         <span>
-          I agree that AR Payroll &amp; Consultancy Ltd can contact me about this enquiry by phone or email. See our{" "}
+          AR Payroll &amp; Consultancy Ltd can contact me about this by phone or email. See our{" "}
           <Link href="/privacy-policy">privacy policy</Link>.
         </span>
       </label>
@@ -101,7 +98,7 @@ export function StartForm() {
       <button className="button" type="submit" disabled={sending}>
         {sending ? "Sending…" : "Call me back"}
       </button>
-      <p className="hint">General information, not advice. We use your details only to reply to this enquiry.</p>
+      <p className="hint">We use your details only to reply to this enquiry.</p>
     </form>
   );
 }

@@ -463,3 +463,17 @@ a {
 .chatNote { margin: 0; padding: 0 14px 10px; color: var(--muted); font-size: 0.75rem; }
 .chatNote a { color: var(--muted); }
 @media print { .visitorChat { display: none; } }
+
+/* /start: the call-back box opened from social bio links. */
+.startPage { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px 16px; background: var(--cream); }
+.startBox { width: 100%; max-width: 400px; background: var(--white); border-radius: 16px; box-shadow: 0 10px 40px rgba(16, 20, 38, 0.14); padding: 22px 22px 16px; }
+.startHead { display: flex; gap: 12px; align-items: center; }
+.startMark { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 3px solid var(--blue); color: var(--blue); font-weight: 800; font-size: 1.05rem; }
+.startName { margin: 0; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.startBox h1 { margin: 0; font-size: 1.45rem; line-height: 1.2; color: var(--blue); }
+.startLead { margin: 12px 0 0; color: var(--muted); font-size: 0.95rem; }
+.checkForm.startForm { margin: 6px 0 0; gap: 14px; }
+.startForm .button { justify-self: stretch; text-align: center; }
+.startBox .formDone { margin: 16px 0 4px; }
+.startFoot { margin: 14px 0 0; text-align: center; font-size: 0.85rem; color: var(--muted); }
+.startFoot a { color: var(--muted); }

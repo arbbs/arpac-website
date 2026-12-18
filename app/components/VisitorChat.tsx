@@ -169,6 +169,9 @@ export default function VisitorChat() {
 
   const needsContact = Boolean(token) && contact && !contact.hasEmail && !contact.hasPhone;
 
+  // The /start call-back box is the whole page on its own: no chat button over it.
+  if (pathname?.startsWith("/start")) return null;
+
   return (
     <div className="visitorChat" aria-live="polite">
       {prompt && !open && !dismissed ? (
