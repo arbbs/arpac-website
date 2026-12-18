@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BUSINESS } from "../../lib/site";
+import { landingSource } from "../../lib/landing-source";
 
 const API = (process.env.NEXT_PUBLIC_PRACTICE_APP_URL || "https://app.ar-bookkeeping.com").replace(/\/+$/, "");
 const PROMPT_AFTER_MS = 12000;
@@ -77,8 +78,10 @@ export default function VisitorChat() {
 
   // Tell the practice which page this is (once per page; no cookies or storage).
   useEffect(() => {
+    landingSource(); // fix the landing source on the first page (kept in memory only)
     if (!pathname || privacySignal()) return;
-    const referrer = firstVisit.current ? document.referrer : "";
+    // First page of the visit: where they came from (a TikTok/Facebook link tag counts too).
+    const referrer = firstVisit.current ? landingSource().referrer : "";
     firstVisit.current = false;
     fetch(`${API}/api/website/visit`, {
       method: "POST",
